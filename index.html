@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reliant Estimate Suite</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <img src="assets/reliant-logo.png" class="logo" alt="Reliant" />
+      <h1>Estimate Suite</h1>
+      <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+      <button class="nav-btn" data-view="project">Project</button>
+      <button class="nav-btn" data-view="estimate">Estimate</button>
+      <button class="nav-btn" data-view="proposal">Proposal</button>
+      <button class="nav-btn" data-view="library">Item Library</button>
+      <button class="nav-btn" data-view="settings">Settings</button>
+      <div class="side-note">MVP prototype<br/>Local browser storage</div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Reliant Construction LLC</div>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <div class="actions">
+          <button id="saveBtn">Save</button>
+          <button id="resetDemoBtn" class="ghost">Reset Demo</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="view active">
+        <div class="cards">
+          <div class="card"><span>Project</span><strong id="dashProject">New Project</strong></div>
+          <div class="card"><span>Estimate Total</span><strong id="dashTotal">$0.00</strong></div>
+          <div class="card"><span>Material</span><strong id="dashMat">$0.00</strong></div>
+          <div class="card"><span>Labor + Equip.</span><strong id="dashLE">$0.00</strong></div>
+        </div>
+        <div class="panel">
+          <h3>Current Workflow</h3>
+          <div class="workflow">
+            <span>Project Info</span><b>→</b><span>Takeoff Quantities</span><b>→</b><span>Cost Build-Up</span><b>→</b><span>Proposal</span><b>→</b><span>Excel Export</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="project" class="view">
+        <div class="panel grid2">
+          <label>Project Name<input id="projectName" /></label>
+          <label>Bid No.<input id="bidNo" /></label>
+          <label>General Contractor<input id="gcName" /></label>
+          <label>Attention<input id="attention" /></label>
+          <label>Project Address<input id="projectAddress" /></label>
+          <label>Estimator<input id="estimator" /></label>
+          <label>Date<input id="proposalDate" type="date" /></label>
+          <label>Drawing Reference<textarea id="drawingRef"></textarea></label>
+        </div>
+      </section>
+
+      <section id="estimate" class="view">
+        <div class="estimate-layout">
+          <div class="panel library-panel">
+            <h3>Quick Add Library</h3>
+            <input id="itemSearch" placeholder="Search C900, gate valve, SDR..." />
+            <div id="quickItems" class="quick-list"></div>
+          </div>
+          <div class="panel estimate-panel">
+            <div class="panel-head">
+              <h3>Estimate Builder</h3>
+              <button id="addBlankLine">+ Blank Line</button>
+            </div>
+            <div class="table-wrap">
+              <table id="estimateTable">
+                <thead>
+                  <tr>
+                    <th>Scope</th><th>Description</th><th>Qty</th><th>Unit</th><th>Material</th><th>Labor</th><th>Equip</th><th>Tax %</th><th>Markup %</th><th>Total</th><th></th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="proposal" class="view">
+        <div class="panel-head export-bar">
+          <h3>GC Proposal Preview</h3>
+          <div>
+            <button id="printProposal">Print / Save PDF</button>
+            <button id="exportExcel">Export Excel</button>
+          </div>
+        </div>
+        <div id="proposalPreview" class="proposal-sheet"></div>
+      </section>
+
+      <section id="library" class="view">
+        <div class="panel grid2">
+          <div>
+            <h3>Add Library Item</h3>
+            <label>Scope<input id="libScope" placeholder="Water, Sewer, NV Energy..." /></label>
+            <label>Description<input id="libDescription" /></label>
+            <label>Unit<input id="libUnit" placeholder="LF, EA, CY, LS" /></label>
+            <label>Material Cost<input id="libMaterial" type="number" step="0.01" /></label>
+            <label>Labor Cost<input id="libLabor" type="number" step="0.01" /></label>
+            <label>Equipment Cost<input id="libEquipment" type="number" step="0.01" /></label>
+            <button id="addLibItem">Add Item</button>
+          </div>
+          <div>
+            <h3>Library</h3>
+            <div id="libraryList" class="library-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="settings" class="view">
+        <div class="panel grid2">
+          <label>Default Tax %<input id="defaultTax" type="number" step="0.01" /></label>
+          <label>Default Markup %<input id="defaultMarkup" type="number" step="0.01" /></label>
+          <label>Company Name<input id="companyName" /></label>
+          <label>License / Bid Limit<textarea id="companyInfo"></textarea></label>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
